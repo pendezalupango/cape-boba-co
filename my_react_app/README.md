@@ -1,4 +1,4 @@
-# 🧋 Cape Boba Co. - E-Commerce Platform
+# Cape Boba Co. - E-Commerce Platform
 
 A full e-commerce web app for a Cape Town boba tea brand, built with React.
 

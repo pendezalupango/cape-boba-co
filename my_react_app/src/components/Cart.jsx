@@ -4,7 +4,7 @@ function Cart({ cart, onClose, onRemove, onCheckout }) {
   return (
     <div className="cart-overlay">
       <div className="cart-box">
-        <h2>Your Cart 🛒</h2>
+        <h2>Your Cart </h2>
         <button onClick={onClose}>Close X</button>
 
         {cart.length === 0 ? (
@@ -12,10 +12,13 @@ function Cart({ cart, onClose, onRemove, onCheckout }) {
         ) : (
           <>
             {cart.map(item => (
-              <div key={item.id} className="cart-item">
-                <span>{item.image} {item.name} x {item.qty}</span>
-                <span>R{item.price * item.qty}</span>
-                <button onClick={() => onRemove(item.id)}>Remove</button>
+              <div key={item.id} className="cart-item" style={{ display: 'flex', flexDirection: 'column', gap: 4, padding: '10px 0', borderBottom: '1px solid #eee' }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between' }}>
+                  <span> {item.name} x {item.qty}</span>
+                  <span>R{item.price * item.qty}</span>
+                </div>
+                {item.custom && <p style={{ fontSize: 12, color: '#666', margin: 0 }}>{item.custom}</p>}
+                <button onClick={() => onRemove(item.id)} style={{ alignSelf: 'flex-start', fontSize: 12 }}>Remove</button>
               </div>
             ))}
             <h3>Total: R{total}</h3>
