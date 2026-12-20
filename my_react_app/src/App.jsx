@@ -17,7 +17,7 @@ function App() {
   const [lastOrder, setLastOrder] = useState(null)
   const [page, setPage] = useState('shop') // shop | checkout | admin | success
 
-// SECRET ADMIN ACCESS - only you know this link
+// SECRET ADMIN ACCESS 
 useEffect(() => {
   if (window.location.hash === '#admin') {
     setPage('admin')
